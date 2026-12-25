@@ -1,23 +1,29 @@
 # IMEI INFO PRO
 
-Android starter project: Java + native Android UI, Premium Black & Gold.
+Native Android Java application with a Premium Black & Gold interface.
 
-## Current functionality
-- 15-digit IMEI input
-- Local Luhn check-digit validation
-- TAC extraction (first 8 digits)
-- Serial segment and check digit display
-- Explicit status for manufacturer/model, blacklist and network data when no provider is configured
+## Version 2.0.0
+- 15-digit IMEI input and local Luhn check-digit validation.
+- TAC extraction (first 8 digits), serial segment and check digit display.
+- Optional online TAC lookup using the HiCellTek REST API.
+- Sends only the 8-digit TAC to the provider; the full IMEI remains on-device.
+- Displays manufacturer, model, model code, year and chipset when returned by the provider.
+- API key is entered by the user at runtime and is not bundled into the APK or saved by the app.
+- Clear fallback messages when the provider has no matching TAC or the request fails.
 
-## Important data limitation
-An IMEI alone does not publicly reveal the owner's identity, phone number, messages or live location. Manufacturer/model and blacklist status require a maintained TAC dataset and/or an authorized data provider. This starter does not pretend to perform those remote checks.
+## Provider setup
+The online lookup requires a personal HiCellTek API key. Request a test/evaluation key using the provider's documentation page: https://hicelltek.com/en/api-documentation/ . Enter that key in the app before running an online lookup. The provider documents `POST https://imei.hicelltek.com/api/v1/tac/lookup` with `X-Api-Key` authentication.
+
+HiCellTek is an independent TAC data provider, not the official GSMA database. TAC coverage may be incomplete. A missing match does not prove that a phone is counterfeit.
+
+## Important limitations
+- TAC lookup identifies a device model; it does not establish that a particular handset is genuine.
+- Blacklist / stolen-device status is not checked. That requires a separate authorized GSMA or mobile-operator service.
+- IMEI does not reveal the owner's identity or live location.
 
 ## Build
-Open this folder in Android Studio and build `app` > `assembleDebug`, or push to GitHub and run Actions workflow `Build IMEI INFO PRO APK`.
+Use Android Studio (`app` > `assembleDebug`) or GitHub Actions workflow `Build IMEI INFO PRO APK`.
 
 Package: `com.imeinfopro.app`  
 Minimum Android: 6.0 (API 23)  
-Version: 1.0.0
-
-## Next development milestone
-Add a documented TAC lookup provider and a lawful blacklist-check provider, with API credentials stored server-side (not embedded in the APK). Add local history and PDF report export after provider integration.
+Version: 2.0.0
